@@ -1,0 +1,123 @@
+{% extends 'sk-base.html.twig' %}
+
+{% block title %} | Номери-камери{% endblock %}
+
+
+{% block modals %}
+{# Modal Open Relay #}
+<div class="modal fade" id="openRelayModal" tabindex="-1" aria-labelledby="openRelayModalLabel" aria-hidden="true" >
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Відкрити реле для камер</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3">
+                {# dump(arr_cams_relay) #}
+                <div class="container-fluid">
+                    {% for one_relay in arr_cams_relay %}
+                    <div class="row row-relay">
+                        <div class="col-auto pb-2">
+                            <span class="fw-semibold">{{ one_relay.name }}</span>
+                        </div>
+                        <div class="col d-btn-relay pb-2">
+                            <button type="button" class="btn btn-success btn-sm btn-open-cam-relay-looker"
+                                data-cam-id="{{ one_relay.id }}">Відкрити</button>
+                            <span class="sp-relay-open ms-2">Успішне відкриття</span>
+                            <span class="sp-relay-fail ms-2 text-danger">Відкриття не успішне</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{# ^^^ Modal Open Relay #}
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+
+    <div class="card mx-sm-4" style="margin-bottom: 200px;">
+        <div class="card-body pt-5 pb-4">
+
+            <h4 class="mb-4">Список номерів</h4>
+
+            {% if numbers %}
+
+            <div class="my-4">
+                <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal"
+                    data-bs-target="#openRelayModal">
+                    Відкрити реле
+                </button>
+            </div>
+
+            <div style="height: 1px; background-color: #636363;"></div>
+
+            <div class="row mt-4 mb-5">
+                <div class="col-auto">
+                    <label for="inputSearch2" class="form-label d-none">Search</label>
+                    <input type="search" class="form-control" id="inputSearch2" placeholder="пошук">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="tableNumbersAll" class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">№</th>
+                            <th scope="col">IP камери</th>
+                            <th scope="col">Тип списку</th>
+                            <th scope="col">Номер</th>
+                            <th scope="col">Примітка</th>
+                            <th scope="col">Дата початку</th>
+                            <th scope="col">Дата закінчення</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        {% for one_data in numbers %}
+                        <tr data-number="{{ one_data.number }}">
+                            <th scope="row">{{ loop.index }}</th>
+                            <td>
+                                <p class="mb-0 fw-bolder">{{ one_data.cam_name }}</p>
+                                <p class="mb-0">{{ one_data.cam_ip }}</p>
+                            </td>
+                            <td>
+                                {% if one_data.data_0 == 1 %}
+                                <span class="badge text-bg-danger rounded-pill">Список 1</span>
+                                {% elseif one_data.data_0 == 2 %}
+                                <span class="badge text-bg-success rounded-pill">Список 2</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ one_data.number }}</td>
+                            <td>{{ one_data.note }}</td>
+                            <td>
+                                {% if one_data.date_start is empty %}
+                                -
+                                {% else %}
+                                {{ one_data.date_start }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if one_data.date_end is empty %}
+                                -
+                                {% else %}
+                                {{ one_data.date_end }}
+                                {% endif %}
+
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

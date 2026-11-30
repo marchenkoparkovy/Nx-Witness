@@ -1,0 +1,81 @@
+{% extends 'sk-base.html.twig' %}
+
+{% block title %} | Номери-камери{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+
+    <div class="card mx-4" style="margin-bottom: 200px;">
+        <div class="card-body pt-5 pb-4">
+
+            <h4 class="mb-4">Список номерів</h4>
+
+            {% if numbers %}
+            <div style="height: 1px; background-color: #636363;"></div>
+
+            <div class="row mt-4 mb-5">
+                <div class="col-auto">
+                    <label for="inputSearch2" class="form-label d-none">Search</label>
+                    <input type="search" class="form-control" id="inputSearch2" placeholder="пошук">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="tableNumbersAll" class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">№</th>
+                            <th scope="col">IP камери</th>
+                            <th scope="col">Тип списку</th>
+                            <th scope="col">Номер</th>
+                            <th scope="col">Примітка</th>
+                            <th scope="col">Дата початку</th>
+                            <th scope="col">Дата закінчення</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        {% for one_data in numbers %}
+                        <tr data-number="{{ one_data.number }}">
+                            <th scope="row">{{ loop.index }}</th>
+                            <td>
+                                <p class="mb-0 fw-bolder">{{ one_data.cam_name }}</p>
+                                <p class="mb-0">{{ one_data.cam_ip }}</p>
+                            </td>
+                            <td>
+                                {% if one_data.data_0 == 1 %}
+                                <span class="badge text-bg-danger rounded-pill">Список 1</span>
+                                {% elseif one_data.data_0 == 2 %}
+                                <span class="badge text-bg-success rounded-pill">Список 2</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ one_data.number }}</td>
+                            <td>{{ one_data.note }}</td>
+                            <td>
+                                {% if one_data.date_start is empty %}
+                                -
+                                {% else %}
+                                {{ one_data.date_start }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if one_data.date_end is empty %}
+                                -
+                                {% else %}
+                                {{ one_data.date_end }}
+                                {% endif %}
+
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

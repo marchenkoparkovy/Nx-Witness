@@ -1,0 +1,54 @@
+{% extends 'sk-base.html.twig' %}
+
+{% block title %} | Завантажити номер із файлу {% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+
+    <a class="btn btn-secondary btn-sm ms-0 ms-md-4 mb-4" href="{{ url('numbers_all') }}"
+       role="button">Керування номерами</a>
+
+    <div class="d-flex flex-row" style="height: auto;">
+
+        <div class="card mx-md-4" style="margin-bottom: 200px;">
+            <div class="card-body p-md-4">
+
+                <form id="formAddNumbersFromFile" method="post" action="{{ url('numbers_get_file') }}" enctype="multipart/form-data">
+
+                    <div class="mb-4">
+                        <label for="inputFile" class="form-label">Виберіть файл для завантаження номерів</label>
+                        <input class="form-control" type="file" id="inputFile" name="fileToUpload" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <button type="submit" class="btn btn-success btn-sm">Завантажити</button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <div class="w-25">
+            {% for numbers_list in app.flashes('numbers_added') %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                Камерам додані номери:
+                <div class="ps-3 pt-2 fw-bold">
+                {{ numbers_list|raw }}
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+
+            {% if app.flashes("incorrect_file") %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                Невірно заповнений файл
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

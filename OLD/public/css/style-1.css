@@ -1,0 +1,36 @@
+.text-bad{
+    color: #004085;
+    font-style: italic;
+}
+
+.text-danger-error ul{
+    margin-bottom: 0.5rem;
+}
+
+.text-danger-error ul li{
+    color: red;
+    font-size: 0.9rem;
+}
+
+.text-danger-error:has(ul) input{
+    border-color: red;
+}
+
+.text-danger-error input[readonly]{
+    background-color: #dcdcdc;
+}
+
+#tableCamerasAll th,
+#tableCamerasAll td,
+#tableNumbersAll th,
+#tableNumbersAll td{
+    text-align: center;
+}
+
+#inputSearch2{
+    width: 260px;
+}
+
+#spNumberGlobalDel{
+    font-weight: 600;
+}

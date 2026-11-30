@@ -1,0 +1,401 @@
+{% extends 'sk-base.html.twig' %}
+
+{% block title %} | Номери-камери{% endblock %}
+
+{% block modals %}
+{# Modal add Number#}
+<div class="modal fade" id="addNumberModal" tabindex="-1" aria-labelledby="addNumberModalLabel" aria-hidden="true" >
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content" style="max-height: 90%;">
+            <div class="modal-header pb-1">
+                <h1 class="modal-title fs-5" id="addNumberModalLabel">Додати номер</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body pb-4">
+
+                <form id="formAddNumberToCameras" method="post" action="{{ url('number_store') }}">
+
+                    <div class="container-fluid">
+                        <div class="row">
+
+                            <div class="col-lg-6">
+                                <div class="mb-4">
+                                    <label class="form-label" for="newNumber">Номер*</label>
+                                    <input type="text" id="newNumber" name="number" class="form-control" pattern="[A-Za-z0-9]+"
+                                        title="Тільки латинські літери та цифри" required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="list_type" id="typeRadio1" value="white" checked>
+                                        <label class="form-check-label" for="typeRadio1">Список Охорона</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="list_type" id="typeRadio2" value="black">
+                                        <label class="form-check-label" for="typeRadio2">Список Продажі</label>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-4">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col">
+                                                <label class="form-label" for="dateInput1">Дата початку:</label>
+                                                <input type="datetime-local" class="form-control" id="dateInput1" name="dateTimeStart">
+                                            </div>
+                                            <div class="col">
+                                                <label class="form-label" for="dateInput2">Дата закінчення:</label>
+                                                <input type="datetime-local" class="form-control" id="dateInput2" name="dateTimeEnd">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label" for="inputNote">Примітка</label>
+                                    <input type="text" id="inputNote" name="note" class="form-control" pattern="[^@:]+"
+                                        title="Неприпустимі символи: @ , :">
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-6">
+
+                                <div class="22px-3 border-bottom border-3">
+                                    <h6 class="pb-3">Обрати камери</h6>
+
+                                    <div class="mb-3">
+                                        <label for="inputSearchCamera" class="form-label d-none">Search</label>
+                                        <input type="search" class="form-control" id="inputSearchCamera" placeholder="пошук">
+                                    </div>
+
+                                    {# выбрать все камеры в списке #}
+                                    <div class="pb-3">
+                                        <div class="d-inline-block me-3">
+                                            <input id="checkAllCameras" class="form-check-input" type="checkbox">
+                                        </div>
+                                        <span>Вибрати всi</span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3">
+                                    <ul class="list-group list-group-flush">
+
+                                        {% for camera in arr_cameras %}
+                                        <li class="list-group-item li-camera-select" data-camera-name="{{ camera.name }}">
+                                            <div class="d-inline-block me-3">
+                                                <input class="form-check-input" type="checkbox"
+                                                    name="camera_id[]" value="{{ camera.id }}">
+                                            </div>
+                                            {{ camera.name }}
+                                        </li>
+                                        {% endfor %}
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div id="dAlertSelectCameras" style="margin-bottom: -20px; display: none;">
+                        <div class="d-flex justify-content-center pt-4">
+                            <div class="alert alert-danger p-2" role="alert">
+                                Треба вибрати хоча б одну камеру
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-success btn-sm">Зберегти</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+{# ^^^ Modal add Number #}
+
+{# Modal show Fail Report #}
+<div class="modal fade" id="failReportModal" tabindex="-1" aria-labelledby="failReportModalLabel" aria-hidden="true" >
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="failReportModal">Помилка додавання номера для камер</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <pre class="fs-6 pb-3" style="line-height: 1.5; color: #721c24"></pre>
+            </div>
+        </div>
+    </div>
+</div>
+{# ^^^ Modal show Fail Report #}
+
+{# Modal edit Number#}
+<div class="modal fade" id="editNumberModal" tabindex="-1" aria-labelledby="editNumberModalLabel" aria-hidden="true" >
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content" style="max-height: 90%;">
+            <div class="modal-header pb-1">
+                <h1 class="modal-title fs-6" id="editNumberModalLabel">
+                    Змiнити номер для камери <span></span></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body pb-4">
+
+                <form id="formEditNumberToCameras" method="post" action="{{ url('number_update') }}">
+
+                    <input id="inputCamId" type="hidden" name="camera_id">
+                    <input id="inputOldNumber" type="hidden" name="number_old">
+                    <input id="inputOldListType" type="hidden" name="list_type_old">
+                    <input id="inputOldTimeStar" type="hidden" name="date_time_start_old">
+                    <input id="inputOldTimeEnd" type="hidden" name="date_time_end_old">
+                    <input id="inputOldNote" type="hidden" name="note_old">
+
+                    <div class="mb-4">
+                        <label class="form-label" for="inputEditNumber">Номер*</label>
+                        <input type="text" id="inputEditNumber" name="number" class="form-control" pattern="[A-Za-z0-9]+"
+                               title="Тільки латинські літери та цифри" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="list_type" id="typeEditRadio1" value="2">
+                            <label class="form-check-label" for="typeEditRadio1">Список Охорона</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="list_type" id="typeEditRadio2" value="1">
+                            <label class="form-check-label" for="typeEditRadio2">Список Продажі</label>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-6">
+                                    <label class="form-label" for="dateEditInput1">Дата початку:</label>
+                                    <input type="datetime-local" class="form-control" id="dateEditInput1" name="date_time_start">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label" for="dateEditInput2">Дата закінчення:</label>
+                                    <input type="datetime-local" class="form-control" id="dateEditInput2" name="date_time_end">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="inputEditNote">Примітка</label>
+                        <input type="text" id="inputEditNote" name="note" class="form-control" pattern="[^@:]+"
+                               title="Неприпустимі символи: @ , :">
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-success btn-sm">Зберегти</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+{# ^^^ Modal edit Number #}
+
+{# Modal Open Relay #}
+<div class="modal fade" id="openRelayModal" tabindex="-1" aria-labelledby="openRelayModalLabel" aria-hidden="true" >
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Відкрити реле для камер</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3">
+                {# dump(arr_cams_relay) #}
+                <div class="container-fluid">
+                    {% for one_relay in arr_cams_relay %}
+                        <div class="row row-relay">
+                            <div class="col-auto pb-2">
+                                <span class="fw-semibold">{{ one_relay.name }}</span>
+                            </div>
+                            <div class="col d-btn-relay pb-2">
+                                <button type="button" class="btn btn-success btn-sm btn-open-cam-relay-user"
+                                        data-cam-id="{{ one_relay.id }}">Відкрити</button>
+                                <span class="sp-relay-open ms-2">Успішне відкриття</span>
+                                <span class="sp-relay-fail ms-2 text-danger">Відкриття не успішне</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{# ^^^ Modal Open Relay #}
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+
+    {# app.request.getPathInfo() #}
+
+    <div class="card mx-sm-3 mx-md-4" style="margin-bottom: 200px;">
+        <div class="card-body pt-5 pb-4">
+
+            {# dump(app.user.roles) #}
+
+            <h4>Керування номерами</h4>
+
+            <div class="mt-4 mb-2">
+                <button type="button" class="btn btn-primary btn-sm mb-3 me-2 me-sm-3" data-bs-toggle="modal"
+                    data-bs-target="#addNumberModal">
+                    Додати номер
+                </button>
+
+                <a class="btn btn-secondary btn-sm mb-3 me-2 me-sm-3" href="{{ url('numbers_add_from_file') }}"
+                   role="button">Завантажити номери з файла</a>
+				
+				<a class="btn btn-outline-secondary btn-sm mb-3 me-2 me-sm-3" href="{{ url('numbers_export_to_file') }}"
+					role="button">Вивантажити номери в файл</a>				
+
+                <button type="button" class="btn btn-danger btn-sm mb-3 me-2 me-sm-3" data-bs-toggle="modal"
+                    data-bs-target="#failReportModal">
+                    Журнал помилок
+                </button>
+
+                <button type="button" class="btn btn-success btn-sm mb-3" data-bs-toggle="modal"
+                    data-bs-target="#openRelayModal">
+                    Відкрити реле
+                </button>
+
+
+            </div>
+
+
+            {% for message in app.flashes('saved_number') %}
+            <div id="alertSaved" class="alert alert-success" role="alert">
+                Номер {{ message }} збережено.
+            </div>
+            {% endfor %}
+
+            {% if app.flashes('error_saved_number') %}
+            <div id="alertSavedError" class="alert alert-danger alert-dismissible fade show" role="alert">
+                Деякі камери недоступні, перевірте Журнал помилок
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+
+            {% for mes_delete in app.flashes('delete_number') %}
+            <div id="alertDeleted" class="alert alert-secondary alert-dismissible fade show" role="alert">
+                {{ mes_delete }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+
+            {% for mes_delete_global in app.flashes('deleted_global_number') %}
+                <div id="alertDeletedGlobal" class="alert alert-secondary alert-dismissible fade show" role="alert">
+                {{ mes_delete_global }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+
+            {% if app.flashes('error_deleted_global_number') %}
+            <div id="alertErrorGlobal" class="alert alert-danger alert-dismissible fade show" role="alert">
+                Деякі камери недоступні для видалення номеру, перевірте Журнал помилок
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+
+
+            {% if numbers %}
+            <div style="height: 1px; background-color: #636363;"></div>
+
+            <div class="row mt-4 mb-3">
+                <div class="col-auto pb-3">
+                    <label for="inputSearch2" class="form-label d-none">Search</label>
+                    <input type="search" class="form-control" id="inputSearch2" placeholder="пошук">
+                </div>
+                <div class="col-auto pb-3">
+                    <a id="btnNumberGlobalDel" class="btn btn-outline-danger disabled" role="button"
+                        href="{{ url("number_delete_global") }}">
+                        <span id="spNumberGlobalDel"></span> видалити з усіх камер
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="tableNumbersAll" class="table table-striped align-middle">
+                    <thead>
+                        <tr class="align-middle">
+                            <th scope="col">№</th>
+                            <th scope="col">id камери</th>
+                            <th scope="col">Назва, IP</th>
+                            <th scope="col">Тип списку</th>
+                            <th scope="col">Номер</th>
+                            <th scope="col">Примітка</th>
+                            <th scope="col">Дата початку</th>
+                            <th scope="col">Дата закінчення</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        {% for one_data in numbers %}
+                        <tr data-number="{{ one_data.number }}">
+                            <th scope="row">{{ loop.index }}</th>
+                            <th scope="row">{{ one_data.cam_id }}</th>
+                            <td>
+                                <p class="mb-0 fw-bolder">{{ one_data.cam_name }}</p>
+                                <p class="mb-0">{{ one_data.cam_ip }}</p>
+                            </td>
+                            <td>
+                                {% if one_data.data_0 == 1 %}
+                                <span class="badge text-bg-danger rounded-pill">Список 2</span>
+                                {% elseif one_data.data_0 == 2 %}
+                                <span class="badge text-bg-success rounded-pill">Список 1</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ one_data.number }}</td>
+                            <td>{{ one_data.note }}</td>
+                            <td>
+                                {% if one_data.date_start is empty %}
+                                -
+                                {% else %}
+                                {{ one_data.date_start }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if one_data.date_end is empty %}
+                                -
+                                {% else %}
+                                {{ one_data.date_end }}
+                                {% endif %}
+
+                            </td>
+                            <td style="min-width: 110px;">
+                                <button type="button" class="btn btn-outline-success btn-sm me-2" data-bs-toggle="modal"
+                                    data-bs-target="#editNumberModal" data-number="{{one_data.number}}"
+                                    data-cam-id="{{one_data.cam_id}}" data-cam-name="{{one_data.cam_name}}"
+                                    data-cam-type="{{one_data.data_0}}" data-cam-start="{{one_data.date_start}}"
+                                    data-cam-end="{{one_data.date_end}}" data-cam-note="{{one_data.note}}">
+                                    &#128393;
+                                </button>
+                                <a href="{{ url("number_delete", {number: one_data.number, camera_id: one_data.cam_id}) }}"
+                                   class="btn btn-outline-danger btn-sm btn-number-del" role="button">&#128939;</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

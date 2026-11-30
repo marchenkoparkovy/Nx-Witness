@@ -1,0 +1,64 @@
+{% extends 'sk-base.html.twig' %}
+
+{% block body %}
+<div class="container-fluid">
+
+    <div class="card mx-4" style="margin-bottom: 200px;">
+        <div class="card-body pt-5 pb-4">
+
+            <h4>Користувачi</h4>
+
+            <div class="my-4">
+                <a class="btn btn-primary btn-sm" href="{{ url('user_create') }}"
+                    role="button">Додати користувача</a>
+            </div>
+
+            {% for message in app.flashes('saved') %}
+            <div id="alertSaved" class="alert alert-success" role="alert">
+                Змiни збережено.
+            </div>
+            {% endfor %}
+
+
+            {% if users %}
+            <div class="table-responsive">
+                <table id="tableCamerasAll" class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">№</th>
+                            <th scope="col">логiн</th>
+                            <th scope="col">пароль</th>
+                            <th scope="col">роль</th>
+                            <th scope="col">список</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for one_user in users %}
+                        <tr data-name="{# one_data.name #}">
+                            <th scope="row">{{ loop.index }}</th>
+                            <td>{{ one_user.login }}</td>
+                            <td>{{ one_user.password }}</td>
+                            <td>{{ one_user.role }}</td>
+                            <td>{{ one_user.lists }}</td>
+                            <td>
+                                <a href="{{ url("user_update", {login: one_user.login}) }}"
+                                    class="link-success me-3">Редагувати</a>
+                                <a href="{{ url("user_delete", {login: one_user.login}) }}"
+                                    class="link-danger a-user-del" data-name="{{ one_user.login }}">
+                                    Видалити
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

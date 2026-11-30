@@ -1,0 +1,35 @@
+{% extends 'sk-base.html.twig' %}
+
+{% block body %}
+
+<div class="my-4 ms-5">
+    <a class="btn btn-secondary btn-sm" href="{{ url('users_show') }}"
+       role="button">Користувачи</a>
+</div>
+
+<div class="card w-25 ms-5" style="margin-bottom: 200px;">
+    <div class="card-body">
+
+        {{ form_start(form_user, {'attr': {"id" : "formUser"}}) }}
+
+        {{ form_row(form_user.user_login, {'attr': {'readonly' : true}}) }}
+
+        {{ form_row(form_user.user_pass) }}
+
+        {{ form_row(form_user.user_sub_role) }}
+
+        <p id="pLabelListCheck">
+            Виберіть списки
+        </p>
+
+        {{ form_row(form_user.user_list_type_1) }}
+
+        {{ form_row(form_user.user_list_type_2) }}
+
+        {{ form_end(form_user) }}
+
+    </div>
+
+</div>
+
+{% endblock %}

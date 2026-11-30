@@ -1,0 +1,12 @@
+{% extends 'sk-base.html.twig' %}
+
+{% block body %}
+<div class="user-profile">
+
+    <div class="my-5 d-none">
+        {{ dump(app.request.getSchemeAndHttpHost()) }}
+    </div>
+
+    <h4 style="margin-bottom: 0; text-align: center;">{{ data }}</h4>
+</div>
+{% endblock %}

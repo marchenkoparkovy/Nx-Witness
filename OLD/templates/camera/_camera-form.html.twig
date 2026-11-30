@@ -1,0 +1,33 @@
+{% extends 'sk-base.html.twig' %}
+
+{% block title %} | Додати/змiнити камеру{% endblock %}
+
+
+{% block body %}
+
+<div class="my-4 ms-5">
+    <a class="btn btn-secondary btn-sm" href="{{ url('cameras_all') }}"
+       role="button">Камери</a>
+</div>
+
+<div class="card w-25 ms-5" style="margin-bottom: 200px;">
+    <div class="card-body">
+
+        {{ form_start(form_camera) }}
+
+        {{ form_row(form_camera.cam_id) }}
+
+        {{ form_row(form_camera.cam_name) }}
+
+        {{ form_row(form_camera.cam_ip) }}
+
+        {{ form_row(form_camera.cam_port) }}
+
+        {{ form_row(form_camera.cam_login) }}
+
+        {{ form_end(form_camera) }}
+
+    </div>
+
+</div>
+{% endblock %}

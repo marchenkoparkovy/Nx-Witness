@@ -1,0 +1,93 @@
+body {
+    min-width: 320px;
+}
+
+.text-bad{
+    color: #004085;
+    font-style: italic;
+}
+
+.text-danger-error ul{
+    margin-bottom: 0.5rem;
+}
+
+.text-danger-error ul li{
+    color: red;
+    font-size: 0.9rem;
+}
+
+.text-danger-error:has(ul) input{
+    border-color: red;
+}
+
+.text-danger-error input[readonly]{
+    background-color: #dcdcdc;
+}
+
+#tableCamerasAll th,
+#tableCamerasAll td,
+#tableNumbersAll th,
+#tableNumbersAll td{
+    text-align: center;
+}
+
+#inputSearch2{
+    width: 260px;
+}
+
+#spNumberGlobalDel{
+    font-weight: 600;
+}
+
+#dTooltip1{
+    position: absolute;
+    top: 31px;
+    left: 5px;
+    right: 5px;
+    background-color: #e1003e;
+    font-size: 0.875rem;
+    color: #ffffff;
+    text-align: center;
+}
+
+#dBtnMenu{
+    font-size: 22px;
+    color: #000000;
+    padding-left: 4px;
+    padding-right: 4px;
+    cursor: pointer;
+}
+
+#dSmallMenu{
+    background-color: #cdcdcd;
+}
+
+#dSmallMenu .list-group-item{
+    padding-top: 13px;
+    padding-bottom: 13px;
+}
+
+.sp-relay-open,
+.sp-relay-fail{
+    display: none;
+    position: absolute;
+}
+
+.row-relay{
+    padding-top: 12px;
+    padding-bottom: 8px;
+}
+
+.row-relay:not(:last-child){
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: rgb(222, 226, 230);
+}
+
+
+
+
+
+
+
+
